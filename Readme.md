@@ -240,12 +240,3 @@ flowchart TD
 * **Department**: Electronics & IT Department, Govt. of Odisha
 * **Team**: SIH Project Team – AI Health Awareness Chatbot
 * **Email**: \[[khedekartanmay2004@gmail.com](mailto:khedekartanmay2004@gmail.com)]
-
-```
-
----
-
-✅ This README now contains **the full project plan + workflow** in one place.  
-
-Do you want me to also create a **PowerPoint-style summary (slides)** from this README so your team can present it easily during evaluations?
-```
