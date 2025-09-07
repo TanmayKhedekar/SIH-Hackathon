@@ -1,10 +1,3 @@
-Perfect 👍 I’ll merge the **entire detailed project plan** I gave earlier (all 18 sections) into a **single clean README.md** file for you. That way, you’ll have a comprehensive repo entry with project details, workflow, milestones, datasets, risks, evaluation, etc.
-
-Here’s the full README:
-
----
-
-````markdown
 # 🩺 AI-Driven Public Health Chatbot (WhatsApp / SMS)
 
 ## 📌 Problem Statement
@@ -13,12 +6,12 @@ Here’s the full README:
 **Organization:** Government of Odisha – Electronics & IT Department  
 **Theme:** MedTech / BioTech / HealthTech  
 
-Create a multilingual AI chatbot to educate rural and semi-urban populations about preventive healthcare, disease symptoms, and vaccination schedules. The chatbot should integrate with government health databases and provide real-time alerts for outbreaks.  
+Creating a multilingual AI chatbot to educate rural and semi-urban populations about preventive healthcare, disease symptoms, and vaccination schedules. The chatbot should integrate with government health databases and provide real-time alerts for outbreaks.  
 
 ---
 
 ## 🎯 Project Goal
-Build a multilingual (Odia / Hindi / English) AI chatbot accessible via **WhatsApp and SMS** to educate rural and semi-urban communities about preventive healthcare, symptoms, vaccination schedules, and provide real-time outbreak alerts integrated with government health data.  
+To Build a multilingual (Odia / Hindi / English) AI chatbot accessible via **WhatsApp and SMS** to educate rural and semi-urban communities about preventive healthcare, symptoms, vaccination schedules, and provide real-time outbreak alerts integrated with government health data.  
 **Target:** ≥80% answer accuracy & ≥20% increase in awareness in target communities.  
 
 ---
