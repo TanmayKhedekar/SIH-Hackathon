@@ -239,7 +239,7 @@ flowchart TD
 
 * **Department**: Electronics & IT Department, Govt. of Odisha
 * **Team**: SIH Project Team – AI Health Awareness Chatbot
-* **Email**: \[[your-team-email@example.com](mailto:your-team-email@example.com)]
+* **Email**: \[[khedekartanmay2004@gmail.com](mailto:khedekartanmay2004@gmail.com)]
 
 ```
 
