@@ -220,25 +220,38 @@ rasa run actions
 
 ```mermaid
 flowchart TD
-    U["User: SMS / WhatsApp / Voice"] --> GW["Messaging Layer: WhatsApp API / SMS Gateway"]
-    GW --> BOT["Chatbot Orchestrator: Rasa / Dialogflow / Botpress"]
+    U[["User<br>SMS / WhatsApp / Voice"]]
+    GW[Messaging Layer<br>WhatsApp API / SMS Gateway]
+    BOT[Chatbot Orchestrator<br>Rasa / Dialogflow / Botpress]
 
-    BOT --> HQ["Health Query Answering - Cohere Model"]
-    BOT --> VS["Vaccination Scheduler - DB + CoWIN API"]
-    BOT --> ML["Multilingual Engine - HuggingFace + Cohere"]
+    U --> GW
+    GW --> BOT
 
-    HQ --> GDATA["Govt Health Data APIs - Alerts / PHCs"]
-    VS --> COWIN["CoWIN / MoHFW Vaccination DB"]
-    VS --> AUTH["Aadhaar Authentication - UIDAI / DigiLocker"]
-    ML --> TRANS["Translation + ASR/TTS"]
+    subgraph Core AI Services
+        HQ[Health Query Answering<br>Cohere Model]
+        VS[Vaccination Scheduler<br>DB + CoWIN API]
+        ML[Multilingual Engine<br>HuggingFace + Cohere]
+    end
 
-    AUTH --> DB[("Personalized User Profile DB")]
+    BOT --> HQ
+    BOT --> VS
+    BOT --> ML
 
-    BOT --> RESP["Response Generator"]
+    HQ --> GDATA[Govt Health Data APIs<br>Alerts / PHC Info]
+    VS --> COWIN[CoWIN / MoHFW API]
+    VS --> AUTH[Aadhaar Authentication<br>UIDAI / DigiLocker]
+    ML --> TRANS[Translation + ASR/TTS Services]
+
+    AUTH --> DB[("Personalized User<br>Profile Database")]
+
+    RESP[Response Generator]
+    HQ --> RESP
+    VS --> RESP
+    ML --> RESP
+
     RESP --> GW
     GW --> U
-
-
+```
 
 
 ## 📧 Contact
