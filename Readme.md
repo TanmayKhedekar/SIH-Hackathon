@@ -218,6 +218,7 @@ rasa run actions
 
 ## 📊 Workflow Diagram
 
+```mermaid
 flowchart TD
     U[["User<br>SMS / WhatsApp / Voice"]]
     GW[Messaging Layer<br>WhatsApp API / SMS Gateway]
@@ -250,8 +251,7 @@ flowchart TD
 
     RESP --> GW
     GW --> U
-
-
+```
 
 
 ## 📧 Contact
