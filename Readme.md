@@ -220,20 +220,26 @@ rasa run actions
 
 ```mermaid
 flowchart TD
-    U[User: SMS / WhatsApp] -->|Message| GW[Gateway: Twilio/Msg91]
-    GW --> BOT[Chatbot Engine: Rasa/Dialogflow]
-    BOT --> NLU[NLP + Intent Detection]
-    BOT --> RAG[Knowledge Base + RAG Search]
-    BOT --> API[Govt Health API Integration]
-    BOT --> RESP[Response Generator]
+    U["User: SMS / WhatsApp / Voice"] --> GW["Messaging Layer: WhatsApp API / SMS Gateway"]
+    GW --> BOT["Chatbot Orchestrator: Rasa / Dialogflow / Botpress"]
+
+    BOT --> HQ["Health Query Answering - Cohere Model"]
+    BOT --> VS["Vaccination Scheduler - DB + CoWIN API"]
+    BOT --> ML["Multilingual Engine - HuggingFace + Cohere"]
+
+    HQ --> GDATA["Govt Health Data APIs - Alerts / PHCs"]
+    VS --> COWIN["CoWIN / MoHFW Vaccination DB"]
+    VS --> AUTH["Aadhaar Authentication - UIDAI / DigiLocker"]
+    ML --> TRANS["Translation + ASR/TTS"]
+
+    AUTH --> DB[("Personalized User Profile DB")]
+
+    BOT --> RESP["Response Generator"]
     RESP --> GW
     GW --> U
 
-    Admin[Health Officer Dashboard] --> BOT
-    Data[Govt Health DB / Outbreak Feeds] --> API
-```
 
----
+
 
 ## 📧 Contact
 
