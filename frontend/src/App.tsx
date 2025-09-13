@@ -2,56 +2,27 @@ import React, { useState } from 'react';
 import { Header } from './components/Header';
 import { LandingPage } from './components/LandingPage';
 import { ChatInterface } from './components/ChatInterface';
+import { LanguageProvider } from './context/LanguageContext';
 
-// 🔹 Create placeholder auth components (you’ll make these in components/ folder)
+// 🔹 Placeholder auth components
 import { Login } from './components/Login';
 import { Signup } from './components/Signup';
 
-function App() {
+function AppContent() {
   const [currentView, setCurrentView] = useState<'login' | 'signup' | 'landing' | 'chat'>('login');
-  const [selectedLanguage, setSelectedLanguage] = useState('en');
 
-  const handleLoginSuccess = () => {
-    setCurrentView('landing'); // after login, go to landing
-  };
-
-  const handleSignupSuccess = () => {
-    setCurrentView('login'); // after signup, go to login
-  };
-
-  const handleStartChat = () => {
-    setCurrentView('chat');
-  };
-
-  const handleBackToLanding = () => {
-    setCurrentView('landing');
-  };
-
-  const handleSwitchToSignup = () => {
-    setCurrentView('signup');
-  };
-
-  const handleSwitchToLogin = () => {
-    setCurrentView('login');
-  };
-
-  const handleLanguageChange = (language: string) => {
-    setSelectedLanguage(language);
-  };
-
-  const handleLogout = () => {
-    setCurrentView("login"); // Redirect user to login page
-  };
+  const handleLoginSuccess = () => setCurrentView('landing');
+  const handleSignupSuccess = () => setCurrentView('login');
+  const handleStartChat = () => setCurrentView('chat');
+  const handleBackToLanding = () => setCurrentView('landing');
+  const handleSwitchToSignup = () => setCurrentView('signup');
+  const handleSwitchToLogin = () => setCurrentView('login');
+  const handleLogout = () => setCurrentView('login');
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      {/* Show Header only after login/signup */}
       {(currentView === 'landing' || currentView === 'chat') && (
-        <Header
-          selectedLanguage={selectedLanguage}
-          onLanguageChange={handleLanguageChange}
-          onLogout={handleLogout}
-        />
+        <Header onLogout={handleLogout} />
       )}
 
       {currentView === 'login' && (
@@ -69,19 +40,22 @@ function App() {
       )}
 
       {currentView === 'landing' && (
-        <LandingPage
-          selectedLanguage={selectedLanguage}
-          onStartChat={handleStartChat}
-        />
+        <LandingPage onStartChat={handleStartChat} />
       )}
 
       {currentView === 'chat' && (
-        <ChatInterface
-          selectedLanguage={selectedLanguage}
-          onBackToLanding={handleBackToLanding}
-        />
+        <ChatInterface onBackToLanding={handleBackToLanding} />
       )}
     </div>
+  );
+}
+
+// Wrap entire app with LanguageProvider
+function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 }
 

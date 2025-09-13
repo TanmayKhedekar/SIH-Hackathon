@@ -1,14 +1,14 @@
 import React from 'react';
 import { Bell, Globe, LogOut } from 'lucide-react';
-import { languages, translations } from '../utils/mockResponses';
+import { LanguageCode, languages, translations } from '../utils/mockResponses';
+import { useLanguage } from '../context/LanguageContext';
 
 interface HeaderProps {
-  selectedLanguage: string;
-  onLanguageChange: (language: string) => void;
   onLogout: () => void; // Logout callback
 }
 
-export const Header: React.FC<HeaderProps> = ({ selectedLanguage, onLanguageChange, onLogout }) => {
+export const Header: React.FC<HeaderProps> = ({ onLogout }) => {
+  const { selectedLanguage, setSelectedLanguage } = useLanguage();
   const t = translations[selectedLanguage as keyof typeof translations] || translations.en;
 
   return (
@@ -27,7 +27,7 @@ export const Header: React.FC<HeaderProps> = ({ selectedLanguage, onLanguageChan
         <div className="relative">
           <select
             value={selectedLanguage}
-            onChange={(e) => onLanguageChange(e.target.value)}
+            onChange={(e) => setSelectedLanguage(e.target.value as LanguageCode)}
             className="appearance-none bg-white border border-gray-300 rounded-lg px-3 py-1.5 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400"
           >
             {languages.map((lang) => (
@@ -40,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({ selectedLanguage, onLanguageChan
         </div>
 
         {/* Outbreak Alerts */}
-        <button 
+        <button
           className="relative p-2 text-white hover:text-yellow-400 hover:bg-white/20 rounded-lg transition-colors"
           title={t.outbreakAlerts}
         >
@@ -49,8 +49,8 @@ export const Header: React.FC<HeaderProps> = ({ selectedLanguage, onLanguageChan
         </button>
 
         {/* Logout */}
-        <button 
-          onClick={onLogout} 
+        <button
+          onClick={onLogout}
           className="flex items-center gap-1 bg-white text-green-600 font-semibold px-3 py-1.5 rounded-lg shadow hover:bg-green-50 transition"
         >
           <LogOut className="w-4 h-4" /> Logout

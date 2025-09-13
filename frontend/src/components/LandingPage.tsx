@@ -1,32 +1,29 @@
 import React from 'react';
 import { MessageCircle, Shield, Clock, Users } from 'lucide-react';
 import { translations } from '../utils/mockResponses';
+import { useLanguage } from '../context/LanguageContext';
 
-interface LandingPageProps {
-  selectedLanguage: string;
-  onStartChat: () => void;
-}
-
-export const LandingPage: React.FC<LandingPageProps> = ({ selectedLanguage, onStartChat }) => {
+export const LandingPage: React.FC<{ onStartChat: () => void }> = ({ onStartChat }) => {
+  const { selectedLanguage } = useLanguage();
   const t = translations[selectedLanguage as keyof typeof translations] || translations.en;
 
   const features = [
     {
       icon: MessageCircle,
-      title: '24/7 Support',
+      title: 'Health Query Answering', // Keep text same; can add translation in mockResponses later
       description: 'Get health guidance anytime, anywhere',
       color: 'bg-gradient-to-br from-green-400 to-blue-500'
     },
     {
       icon: Shield,
-      title: 'Verified Info',
-      description: 'Reliable health information from trusted sources',
+      title: 'Vaccination Scheduling',
+      description: 'Get time-to-time location specific vaccination schedule',
       color: 'bg-gradient-to-br from-purple-400 to-indigo-500'
     },
     {
       icon: Clock,
-      title: 'Instant Response',
-      description: 'Quick answers to your health queries',
+      title: 'Multilingual Support',
+      description: 'Available in Oriya, Hindi & English',
       color: 'bg-gradient-to-br from-yellow-400 to-orange-500'
     },
     {
@@ -44,7 +41,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ selectedLanguage, onSt
       <div className="flex flex-col md:flex-row items-center max-w-6xl w-full gap-8">
         <div className="flex-1 space-y-4 text-center md:text-left">
           <h3 className="text-5xl md:text-6xl font-extrabold text-gray-800 leading-tight" style={{ fontFamily: "'Poppins', sans-serif" }}>
-            Welcome to Odisha Govt. AI Health ChatBot 
+            Welcome to Odisha Govt. AI Health ChatBot
           </h3>
           <p className="text-gray-700 text-lg md:text-xl">
             {t.landingSubtitle}
