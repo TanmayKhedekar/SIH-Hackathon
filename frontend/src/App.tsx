@@ -3,9 +3,21 @@ import { Header } from './components/Header';
 import { LandingPage } from './components/LandingPage';
 import { ChatInterface } from './components/ChatInterface';
 
+// 🔹 Create placeholder auth components (you’ll make these in components/ folder)
+import { Login } from './components/Login';
+import { Signup } from './components/Signup';
+
 function App() {
-  const [currentView, setCurrentView] = useState<'landing' | 'chat'>('landing');
+  const [currentView, setCurrentView] = useState<'login' | 'signup' | 'landing' | 'chat'>('login');
   const [selectedLanguage, setSelectedLanguage] = useState('en');
+
+  const handleLoginSuccess = () => {
+    setCurrentView('landing'); // after login, go to landing
+  };
+
+  const handleSignupSuccess = () => {
+    setCurrentView('login'); // after signup, go to login
+  };
 
   const handleStartChat = () => {
     setCurrentView('chat');
@@ -15,24 +27,56 @@ function App() {
     setCurrentView('landing');
   };
 
+  const handleSwitchToSignup = () => {
+    setCurrentView('signup');
+  };
+
+  const handleSwitchToLogin = () => {
+    setCurrentView('login');
+  };
+
   const handleLanguageChange = (language: string) => {
     setSelectedLanguage(language);
   };
 
+  const handleLogout = () => {
+    setCurrentView("login"); // Redirect user to login page
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      <Header 
-        selectedLanguage={selectedLanguage}
-        onLanguageChange={handleLanguageChange}
-      />
-      
-      {currentView === 'landing' ? (
-        <LandingPage 
+      {/* Show Header only after login/signup */}
+      {(currentView === 'landing' || currentView === 'chat') && (
+        <Header
+          selectedLanguage={selectedLanguage}
+          onLanguageChange={handleLanguageChange}
+          onLogout={handleLogout}
+        />
+      )}
+
+      {currentView === 'login' && (
+        <Login
+          onLoginSuccess={handleLoginSuccess}
+          onSwitchToSignup={handleSwitchToSignup}
+        />
+      )}
+
+      {currentView === 'signup' && (
+        <Signup
+          onSignupSuccess={handleSignupSuccess}
+          onSwitchToLogin={handleSwitchToLogin}
+        />
+      )}
+
+      {currentView === 'landing' && (
+        <LandingPage
           selectedLanguage={selectedLanguage}
           onStartChat={handleStartChat}
         />
-      ) : (
-        <ChatInterface 
+      )}
+
+      {currentView === 'chat' && (
+        <ChatInterface
           selectedLanguage={selectedLanguage}
           onBackToLanding={handleBackToLanding}
         />

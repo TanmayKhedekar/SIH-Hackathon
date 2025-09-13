@@ -1,31 +1,34 @@
 import React from 'react';
-import { Bell, Globe } from 'lucide-react';
+import { Bell, Globe, LogOut } from 'lucide-react';
 import { languages, translations } from '../utils/mockResponses';
 
 interface HeaderProps {
   selectedLanguage: string;
   onLanguageChange: (language: string) => void;
+  onLogout: () => void; // Logout callback
 }
 
-export const Header: React.FC<HeaderProps> = ({ selectedLanguage, onLanguageChange }) => {
+export const Header: React.FC<HeaderProps> = ({ selectedLanguage, onLanguageChange, onLogout }) => {
   const t = translations[selectedLanguage as keyof typeof translations] || translations.en;
 
   return (
-    <header className="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between shadow-sm">
+    <header className="bg-gradient-to-r from-green-500 to-blue-600 px-6 py-4 flex items-center justify-between shadow-md">
       <div className="flex items-center space-x-3">
-        <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-          <span className="text-white font-bold text-sm">H</span>
+        <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow">
+          <span className="text-green-600 font-extrabold text-xl">E</span>
         </div>
-        <h1 className="text-lg font-semibold text-gray-900 truncate">{t.appName}</h1>
+        <h1 className="text-white font-bold text-2xl md:text-3xl" style={{ fontFamily: "'Poppins', sans-serif" }}>
+          Eco-Minds
+        </h1>
       </div>
-      
-      <div className="flex items-center space-x-3">
+
+      <div className="flex items-center space-x-4">
         {/* Language Selector */}
         <div className="relative">
           <select
             value={selectedLanguage}
             onChange={(e) => onLanguageChange(e.target.value)}
-            className="appearance-none bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="appearance-none bg-white border border-gray-300 rounded-lg px-3 py-1.5 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400"
           >
             {languages.map((lang) => (
               <option key={lang.code} value={lang.code}>
@@ -33,16 +36,24 @@ export const Header: React.FC<HeaderProps> = ({ selectedLanguage, onLanguageChan
               </option>
             ))}
           </select>
-          <Globe className="absolute right-2 top-1/2 transform -translate-y-1/2 w-3 h-3 text-gray-400 pointer-events-none" />
+          <Globe className="absolute right-2 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
         </div>
 
         {/* Outbreak Alerts */}
         <button 
-          className="relative p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+          className="relative p-2 text-white hover:text-yellow-400 hover:bg-white/20 rounded-lg transition-colors"
           title={t.outbreakAlerts}
         >
           <Bell className="w-5 h-5" />
           <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+        </button>
+
+        {/* Logout */}
+        <button 
+          onClick={onLogout} 
+          className="flex items-center gap-1 bg-white text-green-600 font-semibold px-3 py-1.5 rounded-lg shadow hover:bg-green-50 transition"
+        >
+          <LogOut className="w-4 h-4" /> Logout
         </button>
       </div>
     </header>
