@@ -3,6 +3,7 @@ import axios from "axios";
 import { translations } from "../utils/mockResponses";
 import { useLanguage } from "../context/LanguageContext";
 import { LanguageSelector } from "./LanguageSelector";
+import { motion } from "framer-motion";
 
 interface LoginProps {
   onLoginSuccess: () => void;
@@ -37,16 +38,21 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess, onSwitchToSignup }
   return (
     <div className="flex min-h-screen bg-gray-100">
       {/* Left Image Section */}
-      <div className="hidden md:flex w-1/2 bg-blue-900 items-center justify-center">
-        <img
-          src="dist/assets/health_banner.png"
-          alt="Health Awareness"
-          className="max-h-[40%] rounded-xl"
-        />
-      </div>
+      <div className="hidden md:flex w-1/2 h-screen bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 items-center justify-center">
+  <motion.img
+    src="dist/assets/health_banner.png"
+    alt="Health Awareness"
+    initial={{ opacity: 0, scale: 0.8, y: 50 }}
+    animate={{ opacity: 1, scale: 1, y: 0 }}
+    transition={{ duration: 30, ease: "easeOut" }}
+    className="h-[70%] w-auto object-contain rounded-2xl shadow-2xl border-4 border-white/20 hover:scale-105 transition-transform duration-500"
+  />
+</div>
+
+
 
       {/* Right Form Section */}
-      <div className="flex flex-col w-full md:w-1/2 items-center justify-center px-8 py-12 bg-white shadow-lg">
+      <div className="flex flex-col w-full md:w-1/2 h-screen items-center justify-center px-8 bg-white shadow-lg">
         {/* Language Selector */}
         <div className="self-end mb-6">
           <LanguageSelector
@@ -55,7 +61,7 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess, onSwitchToSignup }
           />
         </div>
 
-        <img src="dist/assets/gov_logo.png" alt="Gov Logo" className="h-24 mb-10" />
+        <img src="dist/assets/gov_logo.png" alt="Gov Logo" className="h-30 mb-12" />
         <h1 className="text-2xl font-bold text-blue-900 mb-2">{t.appName}</h1>
         <p className="text-gray-600 mb-8">{t.loginTitle}</p>
 
