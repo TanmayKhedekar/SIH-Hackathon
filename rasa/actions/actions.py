@@ -13,17 +13,24 @@ class ActionHealthQuery(Action):
 
         user_message = tracker.latest_message.get("text")
 
-        # 🔑 Directly use your API key here
         co = cohere.Client("ITE0ibNUnZ3QNdj9VlRoBfnudS8SXS4wCtitYprx")
 
         try:
-            # ✅ Correct usage of Cohere Chat API
             response = co.chat(
-                model="command-r-plus",   # Cohere's latest chat model
-                message=user_message
+                model="command-r-plus",
+                message=user_message,
+                max_tokens=300,   # allow flexibility
+                temperature=0.7,  # more natural responses
+                preamble=(
+                    "You are a helpful and friendly AI health assistant. "
+                    "Keep your answers short when the user greets or asks simple questions, "
+                    "but provide longer and detailed answers when they describe health symptoms. "
+                    "Always be empathetic, informative, and avoid saying 'I don't understand'. "
+                    "Remind users to consult a doctor when necessary."
+                )
             )
 
-            bot_reply = response.text
+            bot_reply = response.text.strip()
             dispatcher.utter_message(text=bot_reply)
 
         except Exception as e:

@@ -1,13 +1,15 @@
 import React from 'react';
-import { Bell, Globe, LogOut } from 'lucide-react';
+import { Bell, Globe, LogOut, Sun, Moon } from 'lucide-react';
 import { LanguageCode, languages, translations } from '../utils/mockResponses';
 import { useLanguage } from '../context/LanguageContext';
 
 interface HeaderProps {
-  onLogout: () => void; // Logout callback
+  onLogout: () => void;       // Logout callback
+  darkMode: boolean;          // Dark mode state
+  toggleDarkMode: () => void; // Toggle function
 }
 
-export const Header: React.FC<HeaderProps> = ({ onLogout }) => {
+export const Header: React.FC<HeaderProps> = ({ onLogout, darkMode, toggleDarkMode }) => {
   const { selectedLanguage, setSelectedLanguage } = useLanguage();
   const t = translations[selectedLanguage as keyof typeof translations] || translations.en;
 
@@ -38,6 +40,15 @@ export const Header: React.FC<HeaderProps> = ({ onLogout }) => {
           </select>
           <Globe className="absolute right-2 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
         </div>
+
+        {/* Dark Mode Toggle */}
+        <button
+          onClick={toggleDarkMode}
+          className="p-2 text-white hover:text-yellow-300 hover:bg-white/20 rounded-lg transition-colors"
+          title="Toggle Dark Mode"
+        >
+          {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+        </button>
 
         {/* Outbreak Alerts */}
         <button
