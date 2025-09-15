@@ -256,6 +256,6 @@ flowchart TD
 
 ## 📧 Contact
 
-* **Department**: Electronics & IT Department, Govt. of Odisha
-* **Team**: SIH Project Team – AI Health Awareness Chatbot
+* **Department**: School of Computing, MIT ADT University
+* **Team**: SIH Project Team – Eco-Minds:AI Health Awareness Chatbot
 * **Email**: \[[khedekartanmay2004@gmail.com](mailto:khedekartanmay2004@gmail.com)]
